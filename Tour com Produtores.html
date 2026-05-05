@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0a0a0a" />
+<title>Tour com Produtores — 4 Jantares Exclusivos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap">
+<style>
+  /* ── Tokens ─────────────────────────────────────────── */
+  :root{
+    --black:#0a0a0a;
+    --black-2:#141414;
+    --black-3:#1c1c1c;
+    --white:#f6f4ef;             /* warm white */
+    --white-soft:#e8e4da;
+    --olive:#c8d27a;             /* light olive — primary accent */
+    --olive-deep:#a3ad55;
+    --olive-soft:rgba(200,210,122,0.18);
+    --rule:rgba(246,244,239,0.14);
+    --rule-strong:rgba(246,244,239,0.32);
+    --whatsapp:#25D366;
+
+    --sans:'Work Sans','Helvetica Neue',Arial,sans-serif;
+    --serif:'Cormorant Garamond','Times New Roman',serif;
+
+    /* responsive paddings (clamp) */
+    --pad-x: clamp(20px, 5vw, 56px);
+    --section-y: clamp(72px, 11vw, 150px);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--black);
+    color:var(--white);
+    font-family:var(--sans);
+    font-weight:300;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    -webkit-text-size-adjust:100%;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit}
+  ::selection{background:var(--olive);color:var(--black)}
+
+  /* ── Top bar (mobile-first) ─────────────────────────── */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;gap:10px;
+    padding: 10px var(--pad-x);
+    padding-top: max(10px, env(safe-area-inset-top, 0));
+    background: linear-gradient(to bottom, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0) 100%);
+    color:var(--white);
+    transition: background .35s ease, border-color .35s ease, padding .35s ease;
+    border-bottom:1px solid transparent;
+  }
+  .topbar.scrolled{
+    background: rgba(10,10,10,0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom-color: var(--rule);
+    padding: 8px var(--pad-x);
+    padding-top: max(8px, env(safe-area-inset-top, 0));
+  }
+  /* Brand mark — compact, only the circle on mobile */
+  .brand{
+    display:flex;align-items:center;gap:10px;flex:0 0 auto;
+    font-family:var(--sans);font-weight:400;
+    letter-spacing:.32em;font-size:10px;text-transform:uppercase;
+  }
+  .brand .mark{
+    width:32px;height:32px;flex:0 0 32px;
+    border:1px solid var(--olive);color:var(--olive);
+    border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-style:italic;font-size:15px;letter-spacing:0;
+    background:rgba(10,10,10,0.45);
+  }
+  .topbar.scrolled .brand .mark{background:transparent}
+  .brand .text{ display:none; }
+
+  /* Quick-jump nav — horizontal scroll on small screens */
+  .quicknav{
+    flex:1 1 auto;
+    display:flex;align-items:center;gap:6px;
+    overflow-x:auto;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+    scroll-snap-type:x proximity;
+    padding: 2px;
+    margin: 0 4px;
+  }
+  .quicknav::-webkit-scrollbar{display:none}
+  .quicknav a{
+    flex: 0 0 auto;
+    display:inline-flex;align-items:center;gap:8px;
+    padding: 9px 14px;
+    border:1px solid rgba(246,244,239,0.22);
+    border-radius:999px;
+    background:rgba(10,10,10,0.32);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    font-family:var(--sans);font-weight:500;
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--white);
+    transition: background .2s, color .2s, border-color .2s;
+    scroll-snap-align:start;
+    white-space:nowrap;
+  }
+  .quicknav a .num{
+    font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:13px;letter-spacing:0;
+    color:var(--olive);
+    line-height:1;
+  }
+  .quicknav a:hover, .quicknav a.active{
+    background:var(--olive);
+    color:var(--black);
+    border-color:var(--olive);
+  }
+  .quicknav a:hover .num, .quicknav a.active .num{ color:var(--black); }
+  .topbar.scrolled .quicknav a{ background:transparent; border-color:rgba(246,244,239,0.18); }
+  .topbar.scrolled .quicknav a:hover, .topbar.scrolled .quicknav a.active{ background:var(--olive); border-color:var(--olive); }
+
+  /* WhatsApp shortcut */
+  .topbar .cta-icon{
+    flex:0 0 auto;
+    width:42px;height:42px;border-radius:50%;
+    background:var(--olive);color:var(--black);
+    display:inline-flex;align-items:center;justify-content:center;
+    transition:background .25s, transform .25s;
+  }
+  .topbar .cta-icon:hover{background:var(--olive-deep);transform:scale(1.04)}
+  .topbar .cta-icon svg{width:18px;height:18px}
+
+  /* Edge fade so chips fade-out instead of clipping abruptly under scroll */
+  .quicknav-wrap{
+    position:relative;flex:1 1 auto;min-width:0;
+  }
+  .quicknav-wrap::before, .quicknav-wrap::after{
+    content:"";position:absolute;top:0;bottom:0;width:18px;pointer-events:none;z-index:2;
+  }
+  .quicknav-wrap::before{ left:0; background:linear-gradient(to right, rgba(10,10,10,0.6), transparent); }
+  .quicknav-wrap::after{ right:0; background:linear-gradient(to left, rgba(10,10,10,0.6), transparent); }
+  .topbar.scrolled .quicknav-wrap::before{ background:linear-gradient(to right, rgba(10,10,10,0.94), transparent); }
+  .topbar.scrolled .quicknav-wrap::after{ background:linear-gradient(to left, rgba(10,10,10,0.94), transparent); }
+
+  @media (min-width: 720px){
+    .brand .text{display:inline;}
+    .quicknav a{ padding: 10px 16px; font-size:11px; letter-spacing:.22em; }
+  }
+  @media (min-width: 980px){
+    .quicknav{ justify-content:center; gap:8px; }
+    .quicknav-wrap::before, .quicknav-wrap::after{ display:none; }
+  }
+
+  /* ── Hero — image fully visible, vertical 4:5 on mobile, 16:9 on desktop ─ */
+  .hero{
+    position:relative;width:100%;
+    aspect-ratio: 4/5;
+    background:#000 url('assets/hero-bg-mobile.png') center top/cover no-repeat;
+  }
+  .hero::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:120px;
+    background:linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 100%);
+    pointer-events:none;
+  }
+  @media (min-width: 720px){
+    .hero{
+      aspect-ratio: 16/10;
+      background-image: url('assets/hero-bg.jpg');
+      background-position: center;
+    }
+  }
+  @media (min-width: 1100px){
+    .hero{ aspect-ratio: 16/9; }
+  }
+
+  /* ── Overture ───────────────────────────────────────── */
+  .overture{
+    background:var(--black);
+    padding: clamp(56px, 12vw, 120px) var(--pad-x) clamp(48px, 8vw, 80px);
+    text-align:center;
+  }
+  .eyebrow{
+    font-family:var(--sans);font-weight:400;
+    letter-spacing:.42em;font-size:10px;text-transform:uppercase;
+    color:var(--olive);
+    margin-bottom:28px;
+  }
+  .eyebrow .dot{display:inline-block;width:4px;height:4px;border-radius:50%;background:currentColor;margin:0 10px;vertical-align:middle;opacity:.6}
+  .overture h1{
+    font-family:var(--serif);
+    font-weight:300;font-style:italic;
+    font-size: clamp(40px, 11vw, 116px);
+    line-height:1.02;
+    letter-spacing:-.01em;
+    margin: 0 0 28px;
+    text-wrap:balance;
+    color:var(--white);
+  }
+  .overture h1 .roman{font-style:normal}
+  .overture h1 em{ color:var(--olive); font-style:italic; }
+  .overture .lede{
+    max-width:60ch;margin:0 auto clamp(40px, 7vw, 56px);
+    font-size: clamp(15px, 3.6vw, 19px);
+    line-height:1.7;
+    color: rgba(246,244,239,0.72);
+    font-weight:300;
+    text-wrap:pretty;
+  }
+  .overture .meta{
+    display:flex;flex-direction:column;
+    border-top:1px solid var(--rule-strong);
+    border-bottom:1px solid var(--rule-strong);
+    max-width:560px;margin:0 auto;
+  }
+  .overture .meta .cell{
+    padding: 18px 0;
+    border-bottom:1px solid var(--rule);
+    text-align:center;
+  }
+  .overture .meta .cell:last-child{border-bottom:none}
+  .overture .meta .k{
+    font-family:var(--sans);font-weight:400;
+    letter-spacing:.32em;font-size:10px;text-transform:uppercase;
+    color:rgba(246,244,239,0.55);
+    margin-bottom:6px;
+  }
+  .overture .meta .v{
+    font-family:var(--serif);font-style:italic;font-weight:400;font-size:20px;
+    color:var(--white);line-height:1.1;
+  }
+  @media (min-width: 720px){
+    .overture .meta{flex-direction:row}
+    .overture .meta .cell{
+      flex:1;
+      border-bottom:none;
+      border-right:1px solid var(--rule);
+      padding: 22px 24px;
+      text-align:left;
+    }
+    .overture .meta .cell:last-child{border-right:none}
+  }
+
+  /* ── Section helpers ────────────────────────────────── */
+  .section{
+    padding: var(--section-y) var(--pad-x);
+    background: var(--black);
+  }
+  .section.alt{ background: var(--black-2); }
+  .container{ max-width: 1240px; margin: 0 auto; }
+
+  .section-eyebrow{
+    font-family:var(--sans);font-weight:400;
+    letter-spacing:.42em;font-size:10px;text-transform:uppercase;
+    color:var(--olive);
+    display:flex;align-items:center;gap:14px;
+    margin-bottom: 20px;
+  }
+  .section-eyebrow .num{
+    font-family:var(--serif);font-style:italic;font-weight:300;
+    font-size:22px;letter-spacing:0;color:var(--white);
+  }
+  .section-eyebrow .line{flex:0 0 36px;height:1px;background:var(--rule-strong)}
+
+  /* ── Sobre / Manifesto ──────────────────────────────── */
+  .manifesto{
+    display:grid;grid-template-columns:1fr;gap:36px;align-items:start;
+  }
+  .manifesto h2{
+    font-family:var(--serif);font-weight:300;font-style:italic;
+    font-size: clamp(34px, 8vw, 76px);
+    line-height:1.04;letter-spacing:-.01em;
+    margin:0;
+    color:var(--white);
+    text-wrap:balance;
+  }
+  .manifesto h2 em{color:var(--olive);font-style:italic}
+  .manifesto h2 .roman{font-style:normal}
+  .manifesto p{
+    font-size: clamp(15px, 3.6vw, 17px);line-height:1.75;
+    color:rgba(246,244,239,0.72);
+    margin:0 0 18px;font-weight:300;
+    text-wrap:pretty;max-width:54ch;
+  }
+  .manifesto p:first-child{color:var(--white);font-size: clamp(16px, 3.8vw, 19px);}
+  @media (min-width: 880px){
+    .manifesto{grid-template-columns: 1fr 1.3fr; gap: 80px}
+  }
+
+  /* ── Dinner block ───────────────────────────────────── */
+  .dinner-row{
+    display:grid;grid-template-columns:1fr;gap:36px;align-items:center;
+  }
+  @media (min-width: 880px){
+    .dinner-row{grid-template-columns:1fr 1fr;gap:80px}
+    .dinner-row.flip .dinner-img{order:2}
+    .dinner-row.flip .dinner-text{order:1}
+  }
+
+  /* image card */
+  .dinner-img{
+    position:relative;
+    align-self:start;
+    overflow:hidden;
+    background:var(--black-3);
+    border:1px solid var(--rule);
+  }
+  .dinner-img:not(.has-image){
+    aspect-ratio: 4/5;
+  }
+  .dinner-img.has-image img{
+    display:block;width:100%;height:auto;
+  }
+  @media (min-width: 880px){
+    .dinner-img.has-image{
+      position:sticky;top:90px;
+    }
+  }
+  .dinner-img .frame{
+    position:absolute;inset:0;
+    background: var(--ph-bg, linear-gradient(165deg, #1a1a14 0%, #2a2a1a 60%, #3a3a22 100%));
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    color:var(--white);text-align:center;
+    overflow:hidden;
+  }
+  .dinner-img .frame::after{
+    content:"";position:absolute;inset:0;
+    background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 14px);
+  }
+  .dinner-img .crest{position:relative;z-index:2;padding:0 24px}
+  .dinner-img .crest .est{
+    font-family:var(--sans);font-weight:300;font-size:10px;letter-spacing:.5em;text-transform:uppercase;
+    color:var(--olive);opacity:.85;margin-bottom:14px;
+  }
+  .dinner-img .crest .name{
+    font-family:var(--serif);font-style:italic;font-weight:300;
+    font-size: clamp(40px, 9vw, 68px);
+    line-height:1;letter-spacing:.01em;
+    color:var(--white);
+  }
+  .dinner-img .crest .sub{
+    font-family:var(--sans);font-weight:400;letter-spacing:.42em;font-size:10px;text-transform:uppercase;
+    margin-top:14px;opacity:.85;
+  }
+  .dinner-img .num-stamp{
+    position:absolute;top:18px;left:18px;z-index:3;
+    font-family:var(--serif);font-style:italic;font-weight:300;
+    font-size:48px;line-height:1;color:var(--olive);
+  }
+  .dinner-img .num-stamp small{
+    font-family:var(--sans);font-style:normal;font-size:9px;letter-spacing:.4em;text-transform:uppercase;
+    display:block;margin-top:4px;color:var(--white);opacity:.7;
+  }
+  .dinner-img .ph-tag{
+    position:absolute;left:14px;bottom:14px;z-index:3;
+    font-family:var(--sans);font-weight:300;font-size:9px;letter-spacing:.3em;text-transform:uppercase;
+    opacity:.5;color:var(--white);
+  }
+  @media (min-width: 880px){
+    .dinner-img .num-stamp{top:24px;left:24px;font-size:64px}
+  }
+
+  .dinner-text .country{
+    font-family:var(--sans);font-weight:400;
+    letter-spacing:.42em;font-size:10px;text-transform:uppercase;
+    color:var(--olive);
+    margin-bottom:18px;
+  }
+  .dinner-text h3{
+    font-family:var(--serif);font-weight:300;font-style:italic;
+    font-size: clamp(40px, 10vw, 88px);
+    line-height:.98;letter-spacing:-.01em;
+    margin:0 0 6px;color:var(--white);
+  }
+  .dinner-text h3 em{color:var(--olive);font-style:italic}
+  .dinner-text h3 .roman{font-style:normal}
+  .dinner-text .producer{
+    font-family:var(--sans);font-weight:300;font-style:italic;
+    font-size: clamp(15px, 4vw, 19px);
+    color:rgba(246,244,239,0.72);
+    margin:0 0 28px;
+  }
+  .dinner-text .producer::before{content:"—  ";opacity:.5}
+  .dinner-text .lede{
+    font-size: clamp(15px, 3.6vw, 17px);
+    line-height:1.75;color:rgba(246,244,239,0.72);
+    margin:0 0 28px;font-weight:300;
+    max-width:54ch;text-wrap:pretty;
+  }
+
+  .dinner-meta{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    border-top:1px solid var(--rule-strong);
+    border-bottom:1px solid var(--rule-strong);
+    margin: 0 0 28px;
+  }
+  .dinner-meta .cell{
+    padding: 16px 16px 16px 0;
+    border-right:1px solid var(--rule);
+  }
+  .dinner-meta .cell:nth-child(2){padding-left:16px;border-right:none}
+  .dinner-meta .cell:nth-child(3){
+    grid-column:1/-1;border-top:1px solid var(--rule);
+    border-right:none;padding:16px 0;
+  }
+  .dinner-meta .cell .k{
+    font-family:var(--sans);font-weight:400;
+    letter-spacing:.32em;font-size:10px;text-transform:uppercase;
+    color:rgba(246,244,239,0.55);
+    margin-bottom:6px;
+  }
+  .dinner-meta .cell .v{
+    font-family:var(--serif);font-weight:400;font-style:italic;
+    font-size:20px;line-height:1.1;color:var(--white);
+  }
+  .dinner-meta .cell .v.price{font-size:28px;font-style:normal;color:var(--olive)}
+  .dinner-meta .cell .v.price small{font-size:12px;font-family:var(--sans);font-weight:400;letter-spacing:.18em;margin-right:6px;color:rgba(246,244,239,0.55)}
+  .dinner-meta .cell .v.muted{color:rgba(246,244,239,0.55);font-size:18px}
+
+  /* Venue / address card — clean & organized */
+  .venue{
+    display:grid;
+    grid-template-columns: 40px 1fr;
+    align-items:center;
+    column-gap:18px;
+    padding:18px 20px;
+    border:1px solid var(--rule);
+    background: rgba(200,210,122,0.03);
+    margin: 0 0 32px;
+    color:var(--white);
+  }
+  .venue .pin{
+    width:40px;height:40px;border-radius:50%;
+    border:1px solid var(--olive);color:var(--olive);
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .venue .pin svg{width:16px;height:16px}
+  .venue .text{
+    font-family:var(--sans);font-weight:300;
+    font-size:14px;line-height:1.5;letter-spacing:.01em;
+    color:rgba(246,244,239,0.85);
+  }
+  .venue .text strong{
+    display:block;
+    font-family:var(--sans);font-weight:500;
+    font-size:10px;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--olive);margin-bottom:6px;
+  }
+  .venue .text .place{
+    display:block;
+    font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:18px;letter-spacing:0;color:var(--white);
+    margin-bottom:2px;
+  }
+  .venue .text .addr{
+    display:block;font-size:13px;color:rgba(246,244,239,0.7);
+  }
+  .venue.split .text{display:flex;flex-direction:column;gap:14px}
+  .venue.split .leg{display:flex;flex-direction:column;gap:2px}
+  .venue.split .leg .day{
+    font-family:var(--sans);font-weight:500;
+    font-size:10px;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--olive);
+  }
+  .venue.split .leg .place{
+    font-family:var(--serif);font-style:italic;font-size:17px;color:var(--white);
+  }
+  .venue.split .leg .addr{font-size:13px;color:rgba(246,244,239,0.7)}
+
+  /* Two-night picker (Niepoort) */
+  .two-nights{
+    margin: 0 0 32px;
+    border:1px solid var(--rule);
+    background: rgba(200,210,122,0.04);
+  }
+  .two-nights__head{
+    display:flex;flex-direction:column;gap:8px;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .two-nights__badge{
+    align-self:flex-start;
+    font-family:var(--sans);font-weight:500;
+    font-size:10px;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--olive);
+    padding: 4px 10px;
+    border:1px solid var(--olive);
+    border-radius: 999px;
+  }
+  .two-nights__hint{
+    font-family:var(--serif);font-style:italic;font-weight:400;
+    color:rgba(246,244,239,0.78);
+    font-size:14.5px;line-height:1.45;
+  }
+  .two-nights__grid{display:grid;grid-template-columns:1fr}
+  .night-card{
+    display:grid;grid-template-columns: auto 1fr;
+    column-gap: 18px;padding: 20px;
+    border-top:1px solid var(--rule);
+  }
+  .night-card:first-child{border-top:none}
+  .night-card__date{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:64px;border:1px solid var(--olive);color:var(--olive);
+    padding: 8px 4px;align-self:flex-start;
+  }
+  .night-card__day{font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;line-height:1}
+  .night-card__month{font-family:var(--sans);font-weight:500;font-size:9px;letter-spacing:.3em;text-transform:uppercase;margin-top:4px}
+  .night-card__body{display:flex;flex-direction:column;gap:2px}
+  .night-card__city{font-family:var(--sans);font-weight:500;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:rgba(246,244,239,0.55)}
+  .night-card__place{font-family:var(--serif);font-style:italic;font-weight:400;font-size:20px;line-height:1.2;color:var(--white);margin-top:2px}
+  .night-card__addr{font-family:var(--sans);font-weight:300;font-size:13px;color:rgba(246,244,239,0.7);margin-top:2px}
+  .night-card__cta{
+    margin-top:12px;align-self:flex-start;
+    font-family:var(--sans);font-weight:500;
+    font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--olive);text-decoration:none;
+    padding-bottom: 2px;
+    border-bottom:1px solid rgba(200,210,122,0.4);
+    transition: border-color .2s ease, color .2s ease;
+  }
+  .night-card__cta:hover{color:var(--white);border-color:var(--white)}
+  @media (min-width: 720px){
+    .two-nights__grid{grid-template-columns:1fr 1fr}
+    .night-card{border-top:none;border-left:1px solid var(--rule)}
+    .night-card:first-child{border-left:none}
+  }
+
+
+  @media (min-width: 720px){
+    .dinner-meta{grid-template-columns:repeat(3,auto)}
+    .dinner-meta .cell{padding:20px 24px 20px 0}
+    .dinner-meta .cell:nth-child(2){padding-left:24px;border-right:1px solid var(--rule)}
+    .dinner-meta .cell:nth-child(3){
+      grid-column:auto;border-top:none;
+      padding:20px 0 20px 24px;
+    }
+  }
+
+  /* ── Notes chips ────────────────────────────────────── */
+  .notes{display:flex;flex-wrap:wrap;gap:8px;margin: 0 0 28px}
+
+  /* ── Menu & Wines (per dinner) ──────────────────────── */
+  .courses{
+    margin: 36px 0 0;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+    display:grid;grid-template-columns:1fr;gap:0;
+  }
+  @media (min-width: 980px){
+    .courses{grid-template-columns: 1fr 1fr; gap: 48px;}
+  }
+  .courses h4{
+    font-family:var(--sans);font-weight:300;
+    font-size:11px;letter-spacing:.42em;text-transform:uppercase;
+    color:var(--olive);
+    margin: 0 0 18px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .courses h4::before{
+    content:""; display:inline-block;width:18px;height:1px;background:var(--olive);
+  }
+  .menu-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+  .menu-list li{
+    display:flex;align-items:baseline;gap:14px;
+    font-family:var(--serif);
+    padding-bottom:14px;
+    border-bottom:1px dashed var(--rule);
+  }
+  .menu-list li:last-child{border-bottom:none}
+  .menu-list .course{
+    font-family:var(--sans);font-weight:400;
+    font-size:9px;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--olive);
+    width:90px;flex:0 0 90px;
+    padding-top:4px;
+  }
+  .menu-list .dish{
+    font-style:italic;font-weight:300;font-size:18px;line-height:1.4;
+    color:var(--white);flex:1;
+  }
+  .menu-list .dish.placeholder{opacity:.5;font-style:italic;}
+  .menu-list .dish small{
+    display:block;font-style:normal;font-family:var(--sans);font-weight:300;
+    font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--white);opacity:.55;
+    margin-top:4px;
+  }
+
+  .wines-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+  .wines-list li{
+    display:flex;align-items:baseline;gap:10px;
+    padding:12px 0;
+    border-bottom:1px dashed var(--rule);
+  }
+  .wines-list li:last-child{border-bottom:none}
+  .wines-list .wine{
+    flex:1;
+    font-family:var(--serif);font-weight:300;font-size:17px;line-height:1.35;
+    color:var(--white);
+  }
+  .wines-list .wine em{
+    font-style:italic;color:var(--olive);
+  }
+  .wines-list .leader{
+    flex:1;
+    border-bottom:1px dotted var(--rule);
+    transform:translateY(-4px);
+    margin: 0 4px;
+    min-width: 12px;
+  }
+  .wines-list .price{
+    font-family:var(--serif);font-weight:400;font-size:15px;letter-spacing:.02em;
+    color:var(--white);
+    white-space:nowrap;
+  }
+  .wines-list .price small{
+    font-family:var(--sans);font-weight:300;font-size:9px;letter-spacing:.22em;
+    color:var(--olive);margin-right:5px;
+  }
+  .wines-list .placeholder{opacity:.5;font-style:italic;}
+  .notes span{
+    font-family:var(--sans);font-weight:300;
+    font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+    padding:7px 11px;
+    border:1px solid var(--rule-strong);
+    color:rgba(246,244,239,0.78);
+  }
+
+  /* ── Buttons ────────────────────────────────────────── */
+  .actions{display:flex;flex-direction:column;gap:12px}
+  .btn{
+    font-family:var(--sans);font-weight:500;
+    letter-spacing:.24em;font-size:11px;text-transform:uppercase;
+    padding:18px 24px;
+    border-radius:0;border:1px solid currentColor;
+    display:inline-flex;align-items:center;justify-content:center;gap:14px;
+    transition:background .25s, color .25s, border-color .25s;
+    cursor:pointer;text-align:center;
+    min-height:54px;     /* large tap target on mobile */
+    line-height:1;
+  }
+  .btn-primary{ background:var(--olive); color:var(--black); border-color:var(--olive); }
+  .btn-primary:hover{ background:var(--olive-deep); border-color:var(--olive-deep); }
+  .btn-ghost{ background:transparent; color:var(--white); border-color:var(--rule-strong); }
+  .btn-ghost:hover{ background:var(--olive); color:var(--black); border-color:var(--olive); }
+  .btn svg{width:14px;height:14px;flex:0 0 14px}
+  @media (min-width: 720px){
+    .actions{flex-direction:row;flex-wrap:wrap}
+    .btn{padding:18px 28px}
+  }
+
+  /* ── Finale ─────────────────────────────────────────── */
+  .finale{
+    background:var(--black-2);color:var(--white);
+    padding: var(--section-y) var(--pad-x);
+    text-align:center;
+    background-image:
+      radial-gradient(ellipse at 50% 0%, var(--olive-soft) 0%, transparent 50%);
+    border-top:1px solid var(--rule);
+  }
+  .finale h2{
+    font-family:var(--serif);font-weight:300;font-style:italic;
+    font-size: clamp(36px, 9vw, 88px);line-height:1.04;
+    margin:0 auto 22px;max-width:18ch;text-wrap:balance;
+    color:var(--white);
+  }
+  .finale h2 em{color:var(--olive);font-style:italic}
+  .finale h2 .roman{font-style:normal}
+  .finale p{
+    max-width:52ch;margin:0 auto clamp(40px, 7vw, 50px);
+    color:rgba(246,244,239,0.72);
+    font-size: clamp(15px, 3.6vw, 18px);
+    line-height:1.75;font-weight:300;
+  }
+  .finale .btn{ display:inline-flex; }
+
+  /* ── Footer ─────────────────────────────────────────── */
+  footer{
+    padding: clamp(56px, 9vw, 80px) var(--pad-x) calc(40px + env(safe-area-inset-bottom, 0));
+    background:var(--black);color:var(--white);
+    border-top:1px solid var(--rule);
+    text-align:center;
+  }
+  footer .phone{
+    font-family:var(--serif);font-style:italic;font-weight:300;
+    font-size: clamp(26px, 6vw, 32px);
+    margin-bottom:8px;color:var(--olive);
+  }
+  footer .small{
+    font-family:var(--sans);font-weight:300;font-size:10px;letter-spacing:.32em;text-transform:uppercase;
+    color:rgba(246,244,239,0.45);
+  }
+
+  /* ── Floating WhatsApp (mobile-first) ───────────────── */
+  .float-cta{
+    position:fixed;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0));
+    right: 18px;
+    z-index:40;
+  }
+  .float-cta a{
+    width:58px;height:58px;border-radius:50%;
+    background:var(--whatsapp);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 12px 30px rgba(0,0,0,.45);
+    transition:transform .2s;
+  }
+  .float-cta a:hover{transform:scale(1.05)}
+  .float-cta svg{width:26px;height:26px}
+
+  /* ── Reveal ─────────────────────────────────────────── */
+  .reveal{ opacity:0; transform:translateY(24px); transition: opacity 1s ease, transform 1s cubic-bezier(.23,1,.32,1); }
+  .reveal.in{ opacity:1; transform:none; }
+  .reveal.delay-200{ transition-delay:.18s }
+  .reveal.delay-400{ transition-delay:.36s }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<header class="topbar" id="topbar">
+  <a href="#top" class="brand" aria-label="Tour com Produtores">
+    <span class="mark">T</span>
+    <span class="text">Tour com Produtores</span>
+  </a>
+  <div class="quicknav-wrap">
+    <nav class="quicknav" id="quicknav" aria-label="Jantares">
+      <a href="#siegel" data-target="siegel">Siegel</a>
+      <a href="#niepoort" data-target="niepoort">Niepoort</a>
+      <a href="#vallado" data-target="vallado">Vallado</a>
+      <a href="#rocca" data-target="rocca">Rocca</a>
+    </nav>
+  </div>
+  <a href="https://wa.me/552122379023?text=Ol%C3%A1!%20Tenho%20interesse%20no%20Tour%20com%20Produtores" target="_blank" rel="noopener" class="cta-icon" aria-label="WhatsApp 21 2237-9023">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>
+  </a>
+</header>
+
+<a id="top"></a>
+
+<!-- Hero — image fully visible -->
+<section class="hero" aria-label="Tour com Produtores"></section>
+
+<!-- Overture -->
+<section class="overture">
+  <div class="eyebrow reveal">Quatro jantares <span class="dot"></span> quatro produtores <span class="dot"></span> uma mesa</div>
+  <h1 class="reveal">Em cada noite,<br/><em>uma vinícola</em><br/><span class="roman">à sua mesa.</span></h1>
+  <p class="lede reveal delay-200">Quatro encontros excepcionais com os produtores de Siegel, Niepoort, Quinta do Vallado e Rocca delle Macìe. Jantares harmonizados, anfitriões à mesa, e o privilégio de ouvir cada história contada em primeira pessoa.</p>
+  <div class="meta reveal delay-400">
+    <div class="cell"><div class="k">Temporada</div><div class="v">Maio — Agosto</div></div>
+    <div class="cell"><div class="k">Formato</div><div class="v">Jantar harmonizado</div></div>
+    <div class="cell"><div class="k">Vagas</div><div class="v">Limitadas</div></div>
+  </div>
+</section>
+
+<!-- Dinner 01 — Siegel -->
+<section class="section alt" id="siegel">
+  <div class="container">
+    <div class="dinner-row">
+      <div class="dinner-img has-image reveal">
+        <img src="assets/alberto-siegel-banner.png" alt="Alberto Siegel — CEO da Vinícola Siegel" />
+      </div>
+      <div class="dinner-text reveal delay-200">
+        <div class="country">Chile · Valle de Colchagua</div>
+        <div class="section-eyebrow"><span class="line"></span><span class="num">01</span> Jantar Siegel · 29/05</div>
+        <h3>Siegel</h3>
+        <p class="producer">com Alberto Siegel</p>
+        <p class="lede">A família Siegel cultiva uvas em Colchagua há quase meio século. Alberto traz pessoalmente os tintos que definiram uma geração de cabernets sul-americanos — incluindo cortes de safras que raramente atravessam o oceano. Uma noite para entender o que a altitude faz com o terroir andino.</p>
+        <div class="notes">
+          <span>Cabernet Sauvignon</span>
+          <span>Carmenère</span>
+          <span>Syrah de Altitude</span>
+        </div>
+        <div class="dinner-meta">
+          <div class="cell"><div class="k" style="font-family: Arial; margin: 0px 0px 5px; opacity: 6">Data</div><div class="v" style="font-family: Arial; font-size: 15px">29 de Maio - 20h</div></div>
+          <div class="cell"><div class="k">Produtor</div><div class="v" style="font-family: Arial">Alberto Siegel</div></div>
+          <div class="cell"><div class="k">Investimento</div><div class="v price" style="font-family: Arial"><small>R$</small>197,00</div></div>
+        </div>
+
+        <div class="venue">
+          <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-7-7.5-7-13a7 7 0 0 1 14 0c0 5.5-7 13-7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+          <div class="text">
+            <strong>Local</strong>
+            <span class="place">Grand Cru Copacabana</span>
+            <span class="addr">Rua Barata Ribeiro, 560 — Copacabana, Rio de Janeiro</span>
+          </div>
+        </div>
+
+        <div class="courses">
+          <div>
+            <h4>Cardápio</h4>
+            <ul class="menu-list">
+              <li><span class="course" style="font-family: Arial">Entrada</span><span class="dish">Carpaccio morno de polvo<small>vinagrete cítrico, funcho e azeite de ervas</small></span></li>
+              <li><span class="course" style="font-family: Arial">Principal</span><span class="dish">Robalo com pele crocante<small>purê de couve-flor trufado e beurre blanc</small></span></li>
+              <li><span class="course" style="font-family: Arial">— ou —</span><span class="dish">Short rib braseado ao vinho tinto<small>purê de mandioquinha e legumes assados</small></span></li>
+              <li><span class="course" style="font-family: Arial">Sobremesa</span><span class="dish">Mousse de chocolate 70%<small>azeite de oliva e flor de sal</small></span></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Vinhos da noite</h4>
+            <ul class="wines-list">
+              <li>
+                <span class="wine" style="font-family: Arial"><em>Naranjo</em> Viognier</span>
+                <span class="leader"></span>
+                <span class="price" style="font-family: Arial"><small>R$</small>239,90</span>
+              </li>
+              <li>
+                <span class="wine" style="font-family: Arial"><em>Gran Reserva</em> Syrah</span>
+                <span class="leader"></span>
+                <span class="price" style="font-family: Arial"><small>R$</small>149,90</span>
+              </li>
+              <li style="font-family: Arial">
+                <span class="wine" style="font-family: Arial"><em style="font-family: Arial">Single Vineyard</em> Petit Verdot</span>
+                <span class="leader"></span>
+                <span class="price" style="font-family: Arial"><small>R$</small>239,90</span>
+              </li>
+              <li style="font-family: Arial">
+                <span class="wine" style="font-family: Arial">Siegel <em>Unique Selection</em></span>
+                <span class="leader"></span>
+                <span class="price" style="font-family: Arial"><small>R$</small>429,90</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="actions" style="margin-top:32px;">
+          <a href="https://wa.me/552122379023?text=Ol%C3%A1!%20Quero%20reservar%20o%20jantar%20Siegel%20em%2029%2F05" target="_blank" rel="noopener" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>
+            Reservar — 21 2237-9023
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Dinner 02 — Niepoort -->
+<section class="section" id="niepoort">
+  <div class="container">
+    <div class="dinner-row flip">
+      <div class="dinner-img has-image reveal">
+        <img src="assets/jose-teles-niepoort.png" alt="José Teles — Produtor da Vinícola Niepoort" />
+      </div>
+      <div class="dinner-text reveal delay-200">
+        <div class="country">Portugal · Vale do Douro</div>
+        <div class="section-eyebrow"><span class="line"></span><span class="num">02</span> Jantar Niepoort · 03/06</div>
+        <h3>Niepoort</h3>
+        <p class="producer">com José Teles</p>
+        <p class="lede">Mais de 180 anos elaborando Porto e tintos que mudaram a percepção do que o Douro pode ser. José Teles, produtor da casa, nos recebe para uma noite dedicada à filosofia minimalista da família: vinhos que falam do lugar, não do enólogo. Do Dão branco de altitude ao raríssimo Redoma 2018 — uma viagem por todas as facetas da casa.</p>
+        <div class="notes">
+          <span>Dão de altitude</span>
+          <span>Douro tinto</span>
+          <span>Vinhas Velhas</span>
+        </div>
+        <div class="dinner-meta">
+          <div class="cell"><div class="k">Produtor</div><div class="v" style="font-family: Arial">José Teles</div></div>
+          <div class="cell"><div class="k">Horário</div><div class="v" style="font-family: Arial; font-size: 15px">20h</div></div>
+          <div class="cell"><div class="k">Investimento</div><div class="v price" style="font-family: Arial"><small>R$</small>237,00</div></div>
+        </div>
+
+        <div class="two-nights">
+          <div class="two-nights__head">
+            <span class="two-nights__badge">Duas noites</span>
+            <span class="two-nights__hint">Escolha a sua cidade — mesma experiência, dois encontros distintos.</span>
+          </div>
+          <div class="two-nights__grid">
+            <article class="night-card">
+              <div class="night-card__date">
+                <span class="night-card__day">03</span>
+                <span class="night-card__month">Jun</span>
+              </div>
+              <div class="night-card__body">
+                <span class="night-card__city">Rio de Janeiro</span>
+                <span class="night-card__place">Grand Cru Copacabana</span>
+                <span class="night-card__addr">Rua Barata Ribeiro, 560 — Copacabana</span>
+                <a href="https://wa.me/552122379023?text=Ol%C3%A1!%20Quero%20reservar%20o%20jantar%20Niepoort%20em%2003%2F06%20-%20Copacabana" target="_blank" rel="noopener" class="night-card__cta">Reservar 03/06 →</a>
+              </div>
+            </article>
+            <article class="night-card">
+              <div class="night-card__date">
+                <span class="night-card__day">04</span>
+                <span class="night-card__month">Jun</span>
+              </div>
+              <div class="night-card__body">
+                <span class="night-card__city">Búzios</span>
+                <span class="night-card__place">Local a confirmar</span>
+                <span class="night-card__addr">Confirme com a equipe pelo WhatsApp</span>
+                <a href="https://wa.me/552122379023?text=Ol%C3%A1!%20Quero%20reservar%20o%20jantar%20Niepoort%20em%2004%2F06%20-%20B%C3%BAzios" target="_blank" rel="noopener" class="night-card__cta">Reservar 04/06 →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="courses">
+          <div>
+            <h4 style="font-family: Arial">Cardápio</h4>
+            <ul class="menu-list">
+              <li><span class="course" style="font-family: Arial">Entrada</span><span class="dish">Salada de polvo<small>azeite e ervas</small></span></li>
+              <li><span class="course" style="font-family: Arial">Principal</span><span class="dish">Arroz de pato tradicional</span></li>
+              <li><span class="course" style="font-family: Arial">Sobremesa</span><span class="dish">Tarte de limão merengada</span></li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="font-family: Arial">Vinhos da noite</h4>
+            <ul class="wines-list">
+              <li>
+                <span class="wine" style="font-family: Arial"><em>Niepoort</em> Dão Branco</span>
+                <span class="leader"></span>
+                <span class="price" style="font-family: Arial"><small>R$</small>189,90</span>
+              </li>
+              <li>
+                <span class="wine" style="font-family: Arial"><em>Conversa</em> Tinto</span>
+                <span class="leader"></span>
+                <span class="price" style="font-family: Arial"><small>R$</small>199,90</span>
+              </li>
+              <li>
+                <span class="wine" style="font-family: Arial">Niepoort <em>Vertente</em> 2020</span>
+                <span class="leader"></span>
+                <span class="price" style="font-family: Arial"><small>R$</small>399,90</span>
+              </li>
+              <li style="font-family: Arial">
+                <span class="wine" style="font-family: Arial">Niepoort <em>Redoma</em> 2018</span>
+                <span class="leader"></span>
+                <span class="price"><small>R$</small>749,90</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="actions" style="margin-top:32px;">
+          <a href="https://wa.me/552122379023?text=Ol%C3%A1!%20Quero%20reservar%20o%20jantar%20Niepoort%20em%2003%2F06" target="_blank" rel="noopener" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>
+            Reservar — 21 2237-9023
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Dinner 03 — Quinta do Vallado -->
+<section class="section alt" id="vallado">
+  <div class="container">
+    <div class="dinner-row">
+      <div class="dinner-img has-image reveal">
+        <img src="assets/joao-vallado.png" alt="João Vallado — Dono da Quinta do Vallado" />
+      </div>
+      <div class="dinner-text reveal delay-200">
+        <div class="country">Portugal · Peso da Régua</div>
+        <div class="section-eyebrow"><span class="line"></span><span class="num">03</span> Jantar Quinta do Vallado · 09/06</div>
+        <h3>Quinta do <em>Vallado</em></h3>
+        <p class="producer">com João Vallado</p>
+        <p class="lede">Uma das mais antigas e prestigiadas quintas do Douro, em pé desde 1716. João Vallado, dono da casa, atravessa o Atlântico para nos receber pessoalmente — do Quadrifolia branco, fresco e de altitude, ao raríssimo Field Blend de vinhas centenárias. Quatro vinhos, três séculos de história e a voz de quem os faz hoje.</p>
+        <div class="notes">
+          <span>Vinhas Velhas</span>
+          <span>Field Blend</span>
+          <span>Reserva Superior</span>
+        </div>
+        <div class="dinner-meta">
+          <div class="cell"><div class="k">Data</div><div class="v" style="font-family: Arial; font-size: 15px">09 de Junho · 20h</div></div>
+          <div class="cell"><div class="k">Produtor</div><div class="v" style="font-family: Arial">João Vallado</div></div>
+          <div class="cell"><div class="k">Investimento</div><div class="v price" style="font-family: Arial"><small>R$</small>237,00</div></div>
+        </div>
+
+        <div class="venue">
+          <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-7-7.5-7-13a7 7 0 0 1 14 0c0 5.5-7 13-7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+          <div class="text">
+            <strong>Local</strong>
+            <span class="place">Grand Cru Copacabana</span>
+            <span class="addr">Rua Barata Ribeiro, 560 — Copacabana, Rio de Janeiro</span>
+          </div>
+        </div>
+
+        <div class="courses">
+          <div>
+            <h4>Cardápio</h4>
+            <ul class="menu-list">
+              <li><span class="course" style="font-family: Arial">Entrada</span><span class="dish">Vieiras grelhadas<small>emulsão cítrica</small></span></li>
+              <li><span class="course" style="font-family: Arial">Principal</span><span class="dish">Pato<small>molho de frutas negras</small></span></li>
+              <li><span class="course" style="font-family: Arial">Sobremesa</span><span class="dish">Cremoso de limão com merengue</span></li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="font-family: Arial">Vinhos da noite</h4>
+            <ul class="wines-list">
+              <li style="font-family: Arial">
+                <span class="wine"><em>Quadrifolia</em> Branco</span>
+                <span class="leader"></span>
+                <span class="price"><small>R$</small>129,90</span>
+              </li>
+              <li>
+                <span class="wine"><em>Lote de Família</em> Tinto</span>
+                <span class="leader"></span>
+                <span class="price"><small>R$</small>189,90</span>
+              </li>
+              <li style="font-family: Arial">
+                <span class="wine">Vallado <em>Superior</em></span>
+                <span class="leader"></span>
+                <span class="price"><small>R$</small>499,90</span>
+              </li>
+              <li style="font-family: Arial">
+                <span class="wine">Vallado <em>Field Blend</em></span>
+                <span class="leader"></span>
+                <span class="price"><small>R$</small>669,90</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="actions" style="margin-top:32px;">
+          <a href="https://wa.me/552122379023?text=Ol%C3%A1!%20Quero%20reservar%20o%20jantar%20Quinta%20do%20Vallado%20em%2009%2F06" target="_blank" rel="noopener" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>
+            Reservar — 21 2237-9023
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Dinner 04 — Rocca delle Macìe -->
+<section class="section" id="rocca">
+  <div class="container">
+    <div class="dinner-row flip">
+      <div class="dinner-img reveal">
+        <div class="frame" style="--ph-bg: linear-gradient(165deg, #14120a 0%, #221e10 60%, #322c18 100%);">
+          <div class="num-stamp">iv.<small>noite quatro</small></div>
+          <div class="crest">
+            <div class="est">Famiglia Zingarelli · 1973</div>
+            <div class="name" style="font-size: clamp(34px, 7.5vw, 48px);letter-spacing:.02em;">Rocca delle<br/>Macìe</div>
+            <div class="sub">Chianti Classico · Toscana</div>
+          </div>
+          <div class="ph-tag">[ chianti classico · placeholder ]</div>
+        </div>
+      </div>
+      <div class="dinner-text reveal delay-200">
+        <div class="country">Italia · Chianti Classico</div>
+        <div class="section-eyebrow"><span class="line"></span><span class="num">04</span> Quarto Jantar</div>
+        <h3>Rocca delle <em>Macìe</em></h3>
+        <p class="producer">famiglia Zingarelli na Toscana</p>
+        <p class="lede">No coração do Chianti Classico, os Zingarelli mantêm uma das adegas mais respeitadas da Toscana desde 1973. Sangiovese em sua expressão mais nobre — Riserva di Fizzano, Gran Selezione, e o que a família guarda para os encontros que importam. Direto da fonte, com a história do vinho contada à mesa.</p>
+        <div class="notes">
+          <span>Chianti Classico</span>
+          <span>Gran Selezione</span>
+          <span>Riserva di Fizzano</span>
+        </div>
+        <div class="dinner-meta">
+          <div class="cell"><div class="k">Data</div><div class="v muted">a definir</div></div>
+          <div class="cell"><div class="k">Anfitrião</div><div class="v">Famiglia Zingarelli</div></div>
+          <div class="cell"><div class="k">Investimento</div><div class="v muted">em breve</div></div>
+        </div>
+
+        <div class="venue">
+          <span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-7-7.5-7-13a7 7 0 0 1 14 0c0 5.5-7 13-7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+          <div class="text">
+            <strong>Local</strong>
+            <span class="place">Grand Cru Copacabana</span>
+            <span class="addr">Rua Barata Ribeiro, 560 — Copacabana, Rio de Janeiro</span>
+          </div>
+        </div>
+
+        <div class="courses">
+          <div>
+            <h4>Cardápio</h4>
+            <ul class="menu-list">
+              <li><span class="course">Entrada</span><span class="dish placeholder">a divulgar</span></li>
+              <li><span class="course">Principal</span><span class="dish placeholder">a divulgar</span></li>
+              <li><span class="course">Sobremesa</span><span class="dish placeholder">a divulgar</span></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Vinhos da noite</h4>
+            <ul class="wines-list">
+              <li><span class="wine placeholder">Seleção em definição pela vinícola</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="actions" style="margin-top:32px;">
+          <a href="https://wa.me/552122379023?text=Ol%C3%A1!%20Quero%20entrar%20na%20lista%20de%20espera%20do%20jantar%20Rocca%20delle%20Mac%C3%ACe" target="_blank" rel="noopener" class="btn btn-ghost">Lista de espera — 21 2237-9023</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Finale -->
+<section class="finale">
+  <div class="eyebrow reveal">— Reserve a sua noite —</div>
+  <h2 class="reveal">Quatro produtores. <em>Uma</em> mesa. <span class="roman">Uma vez só.</span></h2>
+  <p class="reveal delay-200">As vagas de cada noite são limitadas e cada jantar acontece apenas uma vez nesta temporada. Fale conosco no WhatsApp para garantir o seu lugar — ou para reservar o tour completo, com os quatro produtores.</p>
+  <a href="https://wa.me/552122379023?text=Ol%C3%A1!%20Tenho%20interesse%20no%20Tour%20com%20Produtores%20completo" target="_blank" rel="noopener" class="btn btn-primary reveal delay-400">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>
+    Falar no WhatsApp — 21 2237-9023
+  </a>
+</section>
+
+<footer>
+  <div class="phone">21 2237-9023</div>
+  <div class="small">Tour com Produtores · Reservas via WhatsApp</div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<div class="float-cta">
+  <a href="https://wa.me/552122379023?text=Ol%C3%A1!%20Tenho%20interesse%20no%20Tour%20com%20Produtores" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>
+  </a>
+</div>
+
+<script>
+  const topbar = document.getElementById('topbar');
+  const hero = document.querySelector('.hero');
+  function onScroll(){
+    const h = hero.getBoundingClientRect().bottom;
+    topbar.classList.toggle('scrolled', h < 60);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Active section highlight in quicknav
+  const navLinks = document.querySelectorAll('#quicknav a');
+  const sectIds = ['siegel','niepoort','vallado','rocca'];
+  const sectEls = sectIds.map(id => document.getElementById(id));
+  function onActive(){
+    const y = window.scrollY + 120;
+    let activeIdx = -1;
+    sectEls.forEach((el,i) => { if(el && el.offsetTop <= y) activeIdx = i; });
+    navLinks.forEach((a,i) => a.classList.toggle('active', i === activeIdx));
+  }
+  window.addEventListener('scroll', onActive, {passive:true});
+  onActive();
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
